@@ -1,0 +1,6 @@
+"scripts": {
+  "build-index": "node generar-indice.js",
+  "build-index:py": "python generar-indice.py",
+  "serve": "python server.py",
+  "serve:node": "npx http-server -p 8080 -o"
+}

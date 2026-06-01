@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verificador de Promociones</title>
+    <link rel="stylesheet" href="style.css?v=5">
+</head>
+<body>
+
+    <!-- ========== FORMULARIO DE LOGIN ========== -->
+    <div id="loginContainer" class="login-container">
+        <div class="login-box">
+            <h1>Verificador de Promociones</h1>
+            <p class="login-subtitle">Acceso restringido</p>
+            <form id="loginForm" autocomplete="off">
+                <input type="text" id="loginUser" placeholder="Usuario" required autofocus>
+                <input type="password" id="loginPass" placeholder="Contraseña" required>
+                <p id="loginError" class="login-error"></p>
+                <button type="submit" id="loginBtn">Ingresar</button>
+            </form>
+            <p class="login-footer">Sistema interno — Alvear BMT</p>
+        </div>
+    </div>
+
+    <!-- ========== APLICACIÓN PRINCIPAL ========== -->
+    <div id="appContainer" class="app-container" style="display:none;">
+
+        <div class="top-bar">
+            <span id="userDisplay" class="user-badge"></span>
+            <button id="logoutBtn" class="logout-btn">Cerrar sesión</button>
+        </div>
+
+        <div class="search-container">
+            <h1>Buscador de Promos</h1>
+
+            <div class="search-group">
+                <input type="text" id="searchInput" placeholder="Código del artículo (ej: A02304)" autofocus>
+                <button onclick="buscar()">Buscar</button>
+                <button id="cameraBtn" title="Escanear con cámara">📷</button>
+                <button onclick="mostrarPromosVencidas()" style="background:#f59e0b; color:white; font-weight:600;">
+                    ⏰ Promos Vencidas
+                </button>
+            </div>
+
+            <!-- Camera Scanner -->
+            <div id="cameraContainer" class="camera-container">
+                <video id="video" autoplay playsinline></video>
+                <div class="camera-overlay">
+                    <div class="scan-region"></div>
+                    <p class="scan-instruction">Coloca el código de barras en el recuadro</p>
+                </div>
+                <div class="camera-controls">
+                    <button id="flashBtn" class="btn-control">🔦 Flash</button>
+                    <button id="closeCameraBtn" class="btn-control btn-danger">✕ Cerrar</button>
+                </div>
+            </div>
+
+            <div id="loading-overlay">Buscando en catálogo...</div>
+        </div>
+
+        <dialog id="resultModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>PROMOCIONES</h2>
+                    <button class="close-x" onclick="document.getElementById('resultModal').close()">&times;</button>
+                </div>
+                <div class="modal-body" id="resultsList">
+                </div>
+            </div>
+        </dialog>
+
+    </div>
+
+    <!-- Badge XML info -->
+    <div id="xmlInfo">
+        <span id="xmlFileName"></span>
+        <span id="xmlDate"></span>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/@zxing/library@latest"></script>
+    <script src="script.js?v=5"></script>
+</body>
+</html>
